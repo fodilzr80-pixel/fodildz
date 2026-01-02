@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝐌𝐑 𝐅𝐎𝐃𝐈𝐋</title>
+
+<style>
+/* === الأساسيات === */
+* { margin:0; padding:0; box-sizing:border-box; font-family:Tahoma, Arial; }
+body {
+  min-height:100vh;
+  background: url("https://wallpapercave.com/wp/wp9155036.jpg") center/cover no-repeat fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  padding:20px;
+}
+.overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  z-index:-1;
+}
+.container { text-align:center; max-width:800px; width:100%; }
+
+/* === الصورة الدائرية المتوهجة === */
+.avatar {
+  width:160px;
+  height:160px;
+  margin:0 auto 20px;
+  border-radius:50%;
+  padding:5px;
+  background: linear-gradient(45deg, #00ffcc, #0066ff, #00ffcc);
+  animation: glow 2s infinite alternate;
+  box-shadow:
+    0 0 20px #00ffcc,
+    0 0 40px #0066ff;
+}
+.avatar img {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 15px #00ffcc,
+      0 0 30px #0066ff;
+  }
+  to {
+    box-shadow:
+      0 0 30px #00ffcc,
+      0 0 60px #0066ff;
+  }
+}
+
+/* === الاسم === */
+h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  margin-bottom:35px;
+  text-shadow:0 0 15px green, 0 0 25px red;
+}
+
+/* === البطاقات === */
+.links { display:flex; flex-direction:column; gap:20px; }
+.card {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px;
+  border-radius:20px;
+  text-decoration:none;
+  color:white;
+  background:rgba(0,0,0,0.65);
+  box-shadow:0 0 20px rgba(0,255,0,0.6);
+  transition:0.35s;
+}
+.card img { width: clamp(50px, 10vw, 70px); filter: drop-shadow(0 0 15px white); }
+.card:hover { transform: scale(1.05); box-shadow:0 0 55px red; }
+.discord { border-left:6px solid #5865F2; }
+.instagram { border-left:6px solid #E1306C; }
+.facebook { border-left:6px solid #1877F2; }
+.youtube { border-left:6px solid #FF0000; }
+
+.text h3 { font-size: clamp(16px,4vw,24px); }
+.text p { font-size: clamp(13px,3.5vw,15px); opacity:0.9; }
+
+/* === عداد الزوار === */
+.counter { margin-top:35px; font-size:clamp(16px,4vw,20px); text-shadow:0 0 15px green; }
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+  <!-- الصورة -->
+  <div class="avatar">
+    <img src="profile.jpg" alt="MR FODIL">
+  </div>
+
+  <!-- الاسم -->
+  <h1>𝐌𝐑 𝐅𝐎𝐃𝐈𝐋</h1>
+
+  <!-- البطاقات -->
+  <div class="links">
+    <a href="https://discord.gg/QVUt25dQBy" target="_blank" class="card discord">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png">
+      <div class="text"><h3>Discord</h3><p>سرفر Elite Gamers</p></div>
+    </a>
+
+    <a href="https://discord.gg/CdGddfWQZq" target="_blank" class="card discord">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png">
+      <div class="text"><h3>Discord</h3><p>سرفر DZ TOP لإحتياجات SAMP</p></div>
+    </a>
+
+    <a href="https://www.instagram.com/mr_f0dil" target="_blank" class="card instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+      <div class="text"><h3>Instagram</h3><p>حسابي أنستغرام للدردشة</p></div>
+    </a>
+
+    <a href="https://www.facebook.com/fodil.gaming.2025" target="_blank" class="card facebook">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+      <div class="text"><h3>Facebook</h3><p>حسابي على فيسبوك للدردشة</p></div>
+    </a>
+
+    <a href="https://www.youtube.com/@marwan-q4c" target="_blank" class="card youtube">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+      <div class="text"><h3>YouTube</h3><p>قناة يوتيوب متعلقة بـ SAMP</p></div>
+    </a>
+
+    <a href="https://youtube.com/@nitro_pvp_gaming" target="_blank" class="card youtube">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+      <div class="text"><h3>YouTube 2</h3><p>قناة يوتيوب لي معلومات SAMP</p></div>
+    </a>
+  </div>
+
+  <!-- عداد الزوار -->
+  <div class="counter">
+    👁️ عدد الزوار: <span id="visits">0</span>
+  </div>
+
+</div>
+
+<!-- موسيقى -->
+<audio id="bg-music" src="king-trap.mp3" loop></audio>
+
+<script>
+let visits = localStorage.getItem("visits");
+if (!visits) visits = 0;
+visits++;
+localStorage.setItem("visits", visits);
+document.getElementById("visits").textContent = visits;
+
+const audio = document.getElementById('bg-music');
+audio.volume = 0;
+
+function enableSound() {
+  audio.volume = 0.8;
+  audio.play();
+  window.removeEventListener('click', enableSound);
+  window.removeEventListener('scroll', enableSound);
+  window.removeEventListener('keydown', enableSound);
+}
+window.addEventListener('click', enableSound);
+window.addEventListener('scroll', enableSound);
+window.addEventListener('keydown', enableSound);
+</script>
+
+</body>
+</html>
